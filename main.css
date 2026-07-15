@@ -1,0 +1,189 @@
+/* Google Fonts yuklash */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #0f111a;
+    color: #e2e8f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-hight: 100vh; /* Agar hamma brauzerda ishlashini xohlasangiz */
+    height: 100vh;
+    user-select: none;
+}
+
+/* Kalkulyator korpusi */
+.calculator {
+    width: 100%;
+    max-width: 380px;
+    background-color: #1a1d29;
+    border: 1px solid rgba(51, 65, 85, 0.5);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* Tarix paneli */
+.history-section {
+    margin-bottom: 16px;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: #64748b;
+    margin-bottom: 8px;
+}
+
+.clear-history-btn {
+    background: none;
+    border: none;
+    color: #64748b;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.clear-history-btn:hover {
+    color: #f87171;
+}
+
+.history-box {
+    height: 110px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 6px;
+    padding-right: 4px;
+    text-align: right;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(51, 65, 85, 0.2);
+    padding-bottom: 4px;
+}
+
+.history-op { color: #64748b; }
+.history-res { color: #cbd5e1; font-weight: 500; }
+.history-empty { color: #475569; font-style: italic; text-align: center; font-size: 12px; padding: 16px 0; }
+
+/* Scrollbar dizayni */
+.history-box::-webkit-scrollbar { width: 4px; }
+.history-box::-webkit-scrollbar-track { background: transparent; }
+.history-box::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+.history-box::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+.divider {
+    border: 0;
+    border-top: 1px solid rgba(51, 65, 85, 0.4);
+    margin: 12px 0;
+}
+
+/* Ekran paneli */
+.display {
+    text-align: right;
+    margin-bottom: 24px;
+    padding: 0 8px;
+}
+
+.expression {
+    font-size: 14px;
+    color: #64748b;
+    min-height: 20px;
+    word-break: break-all;
+    letter-spacing: 0.05em;
+}
+
+.result {
+    font-size: 36px;
+    font-weight: 300;
+    color: #22d3ee; /* Neon Cyan */
+    margin-top: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Tugmalar to'plami */
+.buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.btn {
+    border: none;
+    border-radius: 16px;
+    padding: 16px 0;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    color: #e2e8f0;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+/* Standart raqamlar */
+.btn-num {
+    background-color: rgba(30, 41, 59, 0.3);
+    border: 1px solid rgba(51, 65, 85, 0.2);
+}
+.btn-num:hover { background-color: rgba(51, 65, 85, 0.4); }
+
+/* Funktsional (AC, DEL, %) */
+.btn-func {
+    background-color: rgba(30, 41, 59, 0.5);
+    border: 1px solid rgba(51, 65, 85, 0.3);
+    color: #cbd5e1;
+    font-weight: 500;
+}
+.btn-func:hover { background-color: rgba(51, 65, 85, 0.5); }
+
+/* AC o'chirish tugmasi alohida rangi */
+.btn-ac {
+    background-color: rgba(127, 29, 29, 0.4);
+    border: 1px solid rgba(153, 27, 27, 0.5);
+    color: #f87171;
+}
+.btn-ac:hover { background-color: rgba(153, 27, 27, 0.4); }
+
+/* Operatorlar (+, -, *, /) */
+.btn-op {
+    background-color: rgba(120, 53, 4, 0.4);
+    border: 1px solid rgba(146, 64, 14, 0.5);
+    color: #f59e0b;
+    font-weight: 600;
+    font-size: 20px;
+}
+.btn-op:hover { background-color: rgba(146, 64, 14, 0.4); }
+/* Tenglik tugmasi (Neon effekt) */
+.btn-equal {
+    background-color: #06b6d4;
+    color: #0f111a;
+    font-weight: bold;
+    font-size: 22px;
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+}
+.btn-equal:hover { background-color: #22d3ee; }
+
+/* Nolinchi tugma uchun 2 ta ustun joyi */
+.col-span-2 {
+    grid-column: span 2;
+}
